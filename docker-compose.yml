@@ -1,0 +1,28 @@
+services:
+  # Self-hosted Mailwoman HTTP geocoder (replace image/volumes with your deployment)
+  mailwoman:
+    image: ghcr.io/mailwoman/mailwoman:latest
+    ports:
+      - "9895:9895"
+    volumes:
+      - mailwoman-data:/data
+
+  # W3C Reconciliation Service API v0.2 bridge for OpenRefine
+  openrefine-mailwoman:
+    build: .
+    ports:
+      - "9896:9896"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "9896"
+      MAILWOMAN_URL: "http://mailwoman:9895"
+      # Optional: set PUBLIC_URL when OpenRefine reaches this bridge via a reverse proxy
+      # PUBLIC_URL: "https://reconcile.example.com"
+      # Optional: bearer token if your Mailwoman server requires authentication
+      # MAILWOMAN_API_KEY: ""
+    depends_on:
+      - mailwoman
+    restart: unless-stopped
+
+volumes:
+  mailwoman-data:
