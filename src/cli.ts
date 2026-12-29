@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-import { resolveConfig } from "./config.js";
-import { createReconciliationServer, PACKAGE_VERSION } from "./server.js";
+// SPDX-FileCopyrightText: Sister Software
+// SPDX-License-Identifier: MIT
+
+import { resolveConfig } from "./config.js"
+import { createReconciliationServer, PACKAGE_VERSION } from "./server.js"
 
 const HELP_TEXT = `openrefine-mailwoman v${PACKAGE_VERSION}
 
@@ -25,53 +28,59 @@ Options:
 
 OpenRefine setup:
   Add Standard Service -> http://127.0.0.1:9896/reconcile
-`;
+`
 
 async function main(): Promise<void> {
-  let parsed;
-  try {
-    parsed = resolveConfig(process.argv.slice(2), process.env);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    process.stderr.write(`Configuration error: ${message}\n`);
-    process.exitCode = 1;
-    return;
-  }
+	let parsed
 
-  if (parsed.showHelp) {
-    process.stdout.write(HELP_TEXT);
-    return;
-  }
+	try {
+		parsed = resolveConfig(process.argv.slice(2), process.env)
+	} catch (error) {
+		const message = error instanceof Error ? error.message : String(error)
+		process.stderr.write(`Configuration error: ${message}\n`)
+		process.exitCode = 1
 
-  if (parsed.showVersion) {
-    process.stdout.write(`${PACKAGE_VERSION}\n`);
-    return;
-  }
+		return
+	}
 
-  const handle = createReconciliationServer(parsed.config);
-  const { url } = await handle.start();
+	if (parsed.showHelp) {
+		process.stdout.write(HELP_TEXT)
 
-  process.stdout.write(
-    `openrefine-mailwoman v${PACKAGE_VERSION} listening on ${url}/reconcile -> ${parsed.config.mailwomanUrl}\n`,
-  );
+		return
+	}
 
-  let shuttingDown = false;
-  const shutdown = async (signal: string): Promise<void> => {
-    if (shuttingDown) {
-      return;
-    }
-    shuttingDown = true;
-    process.stdout.write(`Received ${signal}, shutting down...\n`);
-    await handle.close();
-    process.exit(0);
-  };
+	if (parsed.showVersion) {
+		process.stdout.write(`${PACKAGE_VERSION}\n`)
 
-  process.on("SIGINT", () => void shutdown("SIGINT"));
-  process.on("SIGTERM", () => void shutdown("SIGTERM"));
+		return
+	}
+
+	const handle = createReconciliationServer(parsed.config)
+	const { url } = await handle.start()
+
+	process.stdout.write(
+		`openrefine-mailwoman v${PACKAGE_VERSION} listening on ${url}/reconcile -> ${parsed.config.mailwomanUrl}\n`
+	)
+
+	let shuttingDown = false
+
+	const shutdown = async (signal: string): Promise<void> => {
+		if (shuttingDown) {
+			return
+		}
+
+		shuttingDown = true
+		process.stdout.write(`Received ${signal}, shutting down...\n`)
+		await handle.close()
+		process.exit(0)
+	}
+
+	process.on("SIGINT", () => void shutdown("SIGINT"))
+	process.on("SIGTERM", () => void shutdown("SIGTERM"))
 }
 
-main().catch((err) => {
-  const message = err instanceof Error ? err.stack ?? err.message : String(err);
-  process.stderr.write(`${message}\n`);
-  process.exitCode = 1;
-});
+main().catch((error) => {
+	const message = error instanceof Error ? (error.stack ?? error.message) : String(error)
+	process.stderr.write(`${message}\n`)
+	process.exitCode = 1
+})

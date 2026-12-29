@@ -1,10 +1,11 @@
 FROM node:24-alpine AS build
 
 WORKDIR /app
-COPY package.json package-lock.json tsconfig.json tsconfig.build.json ./
-RUN npm ci
+RUN corepack enable
+COPY package.json yarn.lock .yarnrc.yml tsconfig.json tsconfig.build.json ./
+RUN yarn install --immutable
 COPY src ./src
-RUN npm run build
+RUN yarn build
 
 FROM node:24-alpine AS runtime
 

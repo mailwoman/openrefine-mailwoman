@@ -52,32 +52,32 @@ Zero-dependency **W3C Reconciliation Service API v0.2** bridge connecting [OpenR
 
 Every option can be passed via environment variable or CLI flag (CLI flags take precedence):
 
-| Environment variable | CLI flag | Default | Description |
-| --- | --- | --- | --- |
-| `HOST` | `--host` | `127.0.0.1` | Bind address |
-| `PORT` | `-p`, `--port` | `9896` | Listen port |
-| `MAILWOMAN_URL` | `--mailwoman-url` | `http://localhost:9895` | Base URL of your Mailwoman HTTP server |
-| `MAILWOMAN_API_KEY` | `--api-key` | *(unset)* | Optional Bearer token sent in `Authorization` header |
-| `PUBLIC_URL` | `--public-url` | *(inferred from `Host`)* | External origin advertised in the W3C manifest behind a reverse proxy |
-| `CACHE_MAX_SIZE` | `--cache-size` | `10000` | Maximum reconciled records kept in the LRU cache for Data Extension |
-| `MATCH_THRESHOLD` | `--match-threshold` | `85` | Minimum score (`0–100`) to set `match: true` automatically |
-| `REQUEST_TIMEOUT_MS` | `--timeout-ms` | `15000` | Per-request timeout when calling Mailwoman `/geocode` |
-| `CONCURRENCY` | `--concurrency` | `8` | Maximum parallel `/geocode` calls per reconciliation batch |
-| `SERVICE_NAME` | `--service-name` | `Mailwoman Address Geocoder` | Display name shown in OpenRefine |
+| Environment variable | CLI flag            | Default                      | Description                                                           |
+| -------------------- | ------------------- | ---------------------------- | --------------------------------------------------------------------- |
+| `HOST`               | `--host`            | `127.0.0.1`                  | Bind address                                                          |
+| `PORT`               | `-p`, `--port`      | `9896`                       | Listen port                                                           |
+| `MAILWOMAN_URL`      | `--mailwoman-url`   | `http://localhost:9895`      | Base URL of your Mailwoman HTTP server                                |
+| `MAILWOMAN_API_KEY`  | `--api-key`         | _(unset)_                    | Optional Bearer token sent in `Authorization` header                  |
+| `PUBLIC_URL`         | `--public-url`      | _(inferred from `Host`)_     | External origin advertised in the W3C manifest behind a reverse proxy |
+| `CACHE_MAX_SIZE`     | `--cache-size`      | `10000`                      | Maximum reconciled records kept in the LRU cache for Data Extension   |
+| `MATCH_THRESHOLD`    | `--match-threshold` | `85`                         | Minimum score (`0–100`) to set `match: true` automatically            |
+| `REQUEST_TIMEOUT_MS` | `--timeout-ms`      | `15000`                      | Per-request timeout when calling Mailwoman `/geocode`                 |
+| `CONCURRENCY`        | `--concurrency`     | `8`                          | Maximum parallel `/geocode` calls per reconciliation batch            |
+| `SERVICE_NAME`       | `--service-name`    | `Mailwoman Address Geocoder` | Display name shown in OpenRefine                                      |
 
 ## HTTP endpoints
 
-| Method & Path | Purpose |
-| --- | --- |
-| `GET /reconcile` | W3C v0.2 service manifest (supports JSONP `?callback=...`) |
-| `POST /reconcile` | Batch reconciliation (`queries=<JSON>`) or Data Extension (`extend=<JSON>`) via `application/x-www-form-urlencoded` or `application/json` |
-| `GET /reconcile?queries=<JSON>` | Batch reconciliation via query string (supports JSONP) |
-| `GET /reconcile?extend=<JSON>` | Data Extension via query string (supports JSONP) |
-| `GET /propose_properties` | Proposed Data Extension columns for `address` entities |
-| `GET /suggest/property` | Property autocomplete for OpenRefine's column picker |
-| `GET /suggest/type` | Type autocomplete (`address`) |
-| `GET /view/:id` | HTML detail card with OpenStreetMap link for a cached reconciled address |
-| `GET /health` | Liveness and upstream Mailwoman `/health` status (`200` healthy, `503` degraded) |
+| Method & Path                   | Purpose                                                                                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /reconcile`                | W3C v0.2 service manifest (supports JSONP `?callback=...`)                                                                                |
+| `POST /reconcile`               | Batch reconciliation (`queries=<JSON>`) or Data Extension (`extend=<JSON>`) via `application/x-www-form-urlencoded` or `application/json` |
+| `GET /reconcile?queries=<JSON>` | Batch reconciliation via query string (supports JSONP)                                                                                    |
+| `GET /reconcile?extend=<JSON>`  | Data Extension via query string (supports JSONP)                                                                                          |
+| `GET /propose_properties`       | Proposed Data Extension columns for `address` entities                                                                                    |
+| `GET /suggest/property`         | Property autocomplete for OpenRefine's column picker                                                                                      |
+| `GET /suggest/type`             | Type autocomplete (`address`)                                                                                                             |
+| `GET /view/:id`                 | HTML detail card with OpenStreetMap link for a cached reconciled address                                                                  |
+| `GET /health`                   | Liveness and upstream Mailwoman `/health` status (`200` healthy, `503` degraded)                                                          |
 
 ## Docker
 

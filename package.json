@@ -1,57 +1,68 @@
 {
-  "name": "openrefine-mailwoman",
-  "version": "0.1.0",
-  "description": "W3C Reconciliation Service API v0.2 bridge connecting OpenRefine to a self-hosted Mailwoman geocoder",
-  "license": "MIT",
-  "author": "Teffen Ellis",
-  "homepage": "https://mailwoman.post",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mailwoman/openrefine-mailwoman.git"
-  },
-  "bugs": {
-    "url": "https://github.com/mailwoman/openrefine-mailwoman/issues"
-  },
-  "keywords": [
-    "openrefine",
-    "reconciliation",
-    "w3c-reconciliation",
-    "mailwoman",
-    "geocoding",
-    "geocoder",
-    "address",
-    "data-extension",
-    "self-hosted"
-  ],
-  "type": "module",
-  "engines": {
-    "node": ">=22.0.0"
-  },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "bin": {
-    "openrefine-mailwoman": "./dist/cli.js"
-  },
-  "files": [
-    "dist",
-    "LICENSE",
-    "README.md"
-  ],
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
-    "test": "rm -rf .test-dist && tsc -p tsconfig.test.json && node --test .test-dist/test/*.test.js",
-    "start": "node dist/cli.js",
-    "prepublishOnly": "npm run typecheck && npm run build && npm test"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "typescript": "^5.8.0"
-  }
+	"name": "openrefine-mailwoman",
+	"version": "0.1.0",
+	"description": "W3C Reconciliation Service API v0.2 bridge connecting OpenRefine to a self-hosted Mailwoman geocoder",
+	"keywords": [
+		"address",
+		"data-extension",
+		"geocoder",
+		"geocoding",
+		"mailwoman",
+		"openrefine",
+		"reconciliation",
+		"self-hosted",
+		"w3c-reconciliation"
+	],
+	"homepage": "https://mailwoman.post",
+	"bugs": {
+		"url": "https://github.com/mailwoman/openrefine-mailwoman/issues"
+	},
+	"license": "MIT",
+	"author": "Teffen Ellis",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mailwoman/openrefine-mailwoman.git"
+	},
+	"bin": "./dist/cli.js",
+	"files": [
+		"dist",
+		"LICENSE",
+		"README.md"
+	],
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+		"fix:oxlint": "oxlint --fix",
+		"format": "oxfmt .",
+		"lint": "run-s lint:oxlint lint:oxfmt",
+		"lint:fix": "run-s fix:oxlint format",
+		"lint:oxfmt": "oxfmt --check .",
+		"lint:oxlint": "oxlint",
+		"prepublishOnly": "run-s typecheck lint build test",
+		"start": "node dist/cli.js",
+		"test": "rm -rf .test-dist && tsc -p tsconfig.test.json && node --test .test-dist/test/*.test.js",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@sister.software/oxfmt-config": "^15.1.1",
+		"@sister.software/oxlint-config": "^15.1.1",
+		"@types/node": "^24.0.0",
+		"npm-run-all": "^4.1.5",
+		"oxfmt": "0.83.0",
+		"oxlint": "1.98.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"typescript": "^7.1.2"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	},
+	"packageManager": "yarn@4.19.0"
 }
