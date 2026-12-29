@@ -37,7 +37,7 @@ export class MailwomanClient {
 	#headers(hasJsonBody: boolean): Record<string, string> {
 		const headers: Record<string, string> = {
 			Accept: "application/json",
-			"User-Agent": "openrefine-mailwoman/0.1.0",
+			"User-Agent": "openrefine-mailwoman/0.1.1",
 		}
 
 		if (hasJsonBody) {

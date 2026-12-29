@@ -12,7 +12,7 @@ import type { CachedAddressRecord, ExtendRequest, ReconciliationManifest, Reconc
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024
 const JSONP_CALLBACK_RE = /^[A-Za-z_$][0-9A-Za-z_$.]*$/
-export const PACKAGE_VERSION = "0.1.0"
+export const PACKAGE_VERSION = "0.1.1"
 
 export interface ReconciliationServerHandle {
 	server: Server

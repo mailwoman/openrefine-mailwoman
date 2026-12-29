@@ -1,6 +1,6 @@
 {
 	"name": "openrefine-mailwoman",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "W3C Reconciliation Service API v0.2 bridge connecting OpenRefine to a self-hosted Mailwoman geocoder",
 	"keywords": [
 		"address",
